@@ -7,12 +7,6 @@
       url = "github:numtide/flake-utils";
       inputs.systems.follows = "systems";
     };
-    base-template = {
-      url = "github:alt-ios/dotfiles?dir=nix-templates/base";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-utils.follows = "flake-utils";
-    };
     process-compose-flake.url = "github:Platonic-Systems/process-compose-flake";
     services-flake.url = "github:juspay/services-flake";
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -31,12 +25,12 @@
         pkgs,
         ...
       }: {
-        devShells.default = inputs.base-template.lib.${system}.makeDevShell {
-          extraPackages = with pkgs; [
+        devShells.default = pkgs.mkShell {
+          packages = with pkgs; [
             elixir_1_18
             elixir_ls
           ];
-          extraEnvVars = {
+          env = {
             ERL_AFLAGS = "-kernel shell_history enabled";
           };
         };

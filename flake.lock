@@ -1,33 +1,5 @@
 {
   "nodes": {
-    "base-template": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "systems"
-        ]
-      },
-      "locked": {
-        "dir": "nix-templates/base",
-        "lastModified": 1756626392,
-        "narHash": "sha256-Njdmb3dj9qRdlfuUf3zYLOCqm2s/50CcwlvZHIh1ZNA=",
-        "owner": "alt-ios",
-        "repo": "dotfiles",
-        "rev": "7741371de887926490d35af2bfacc970877485a2",
-        "type": "github"
-      },
-      "original": {
-        "dir": "nix-templates/base",
-        "owner": "alt-ios",
-        "repo": "dotfiles",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -114,7 +86,6 @@
     },
     "root": {
       "inputs": {
-        "base-template": "base-template",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
