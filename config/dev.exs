@@ -1,5 +1,12 @@
 import Config
-config :ash, policies: [show_policy_breakdowns?: true]
+
+config :ash,
+  policies: [
+    show_policy_breakdowns?: true,
+    log_policy_breakdowns: :error,
+    log_successful_policy_breakdowns: :info,
+    help_text?: true
+  ]
 
 # Configure your database
 config :simple_demo, SimpleDemo.Repo,

@@ -85,6 +85,14 @@ defmodule SimpleDemo.Accounts.User do
 
       run AshAuthentication.Strategy.MagicLink.Request
     end
+
+    update :change_role do
+      argument :role, SimpleDemo.Accounts.User.Roles do
+        allow_nil? false
+      end
+
+      change set_attribute(:role, arg(:role))
+    end
   end
 
   policies do
@@ -92,9 +100,13 @@ defmodule SimpleDemo.Accounts.User do
       authorize_if always()
     end
 
-    policy always() do
-      forbid_if always()
+    policy action(:change_role) do
+      forbid_if expr(^arg(:role) == :super_admin)
     end
+
+    # policy always() do
+    #   forbid_if always()
+    # end
   end
 
   attributes do
@@ -104,6 +116,8 @@ defmodule SimpleDemo.Accounts.User do
       allow_nil? false
       public? true
     end
+
+    attribute :role, SimpleDemo.Accounts.User.Roles
   end
 
   identities do
